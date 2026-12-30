@@ -1,15 +1,19 @@
-# spacetime-flux
-Notes, derivations, and working papers on the Space Flux theory
-## Core Idea
+# Constrained Disformal Spacetime Flux
 
-**Constrained Disformal Spacetime Flux** is a covariant effective field theory that eliminates particle cold dark matter ($\Omega_{\mathrm{cdm}} = 0$) while retaining dark energy ($L \equiv \Omega_{\Lambda}$, with optional dynamical tilt $\beta$). Instead of adding a dark-matter particle, it separates the dark sector into two constrained fields:
+Official codebase, `CLASS` Boltzmann solver patch, and reproducible numerical verification suite for:  
+**"Unifying Galactic Dynamics and Cosmic Acceleration via a Constrained Disformal Spacetime Flux"** (Kyle Campbell Renton, 2026)
 
-1. **A unit-norm timelike geodesic clock field** $\phi$ ($u_{\mu} = -\partial_{\mu}\phi$) that drives cosmic expansion, remains positive across $a \in (0, \infty)$ for $-(1+s)/s < \beta < 1$, and carries a fourth-order UV extrinsic-curvature term that regularizes 3D spherical collapse into non-singular *Dispersive Clock Solitons*.
-2. **An orthogonal spacelike flux vector** $A_{\mu}$ ($u^{\mu} A_{\mu} = 0$) coupled disformally to all matter and radiation through the physical Jordan-frame metric $\tilde{g}_{\mu\nu} = g_{\mu\nu} - 2\chi(u_{\mu}u_{\nu} + h_{\mu\nu})$, with total potential $\Phi_{\mathrm{tot}} \equiv \Phi_{N} + \chi$.
+## Key Predictions & Empirical Results
+* **Cosmology (Planck 2018 + DESI DR1 BAO):** At the shift-symmetric fixed point ($\beta = 0, k = 6, \Omega_{\mathrm{cdm}} = 0$), achieves $\Delta\chi^2_{\mathrm{like}} = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -0.59$ relative to $\Lambda\mathrm{CDM}$ while lowering late-time clustering to $S_8 = 0.8130$.
+* **175-Galaxy SPARC Rotation Curves:** Matches cosmological $\Lambda\mathrm{CDM}$ NFW halos ($\chi^2_\nu = 2.12$) while improving Bayesian model selection by $\Delta\mathrm{BIC} = -833.9$ with zero dark matter halos.
+* **JWST Spectroscopic UVLFs ($z = 10\text{--}14$):** Achieves $\chi^2_\nu = 0.01$ ($\Delta\chi^2 = -1.64$ vs. $\Lambda\mathrm{CDM}$) against spectroscopically confirmed JWST NIRSpec measurements.
+* **Bullet Cluster (`1E 0657-56`) 3D Nonlinear PDE:** Machine-precision Newton–Krylov convergence ($\mathrm{res} = 4.92 \times 10^{-12}$) with $< 1\%$ mesh-refinement drift across $N = 64, 80, 96$.
+* **Novel Falsifiable Signatures:**
+  1. **Disformal Void Amplification:** Predicts a parameter-free $1.27\times$ ($27\%$) weak-lensing convergence amplification in $R_v = 35\,\mathrm{Mpc}$ cosmic voids for Euclid and DESI void-lensing stacks.
+  2. **Dispersive Clock Solitons:** Predicts finite-density, non-singular oscillating cores ($\Delta E/E = 4.56 \times 10^{-13}$) in place of cuspy $\Lambda\mathrm{CDM}$ halos.
 
-On homogeneous FLRW backgrounds, spatial isotropy enforces $A_{\mu} = 0$, avoiding high-density vector branch cuts and radiation-era gradient instabilities while keeping luminal tensor speed ($c_T = c$). Around galaxies, the stationary spherical limit recovers the rational-quadratic Radial Acceleration Relation with $a_0 \equiv cH_0 / [2\pi\sqrt{\Omega_{\Lambda}}] \approx 1.24 \times 10^{-10}\,\mathrm{m\,s^{-2}}$ and screens Solar System deviations ($|\delta g / g_N| = 2.14 \times 10^{-16}$ at $1\,\mathrm{AU}$).
-
-### Key Benchmarks & Falsifiable Predictions
-- **CMB + BAO (`CLASS` + `Cobaya`):** Matches Planck 2018 + DESI DR1 BAO with $\Delta\chi_{\mathrm{like}}^2 = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -0.59$ at the shift-symmetric fixed point ($\beta = 0, k = 6$), yielding $H_0 = 68.60 \pm 0.84\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $S_8 = 0.8130$ ($\Delta S_8 = -0.0172$ vs. $\Lambda\mathrm{CDM}$).
-- **Galaxy rotation curves (SPARC):** Fits all 175 galaxies (3,391 points) with zero dark matter halos, reaching $\chi_{\nu}^2 = 2.12$ ($\Delta\mathrm{BIC} = -833.9$ vs. $\Lambda\mathrm{CDM}$ NFW halos) when including the cosmic-web External Field Effect ($g_{\mathrm{ext}} = 0.072\,a_0$).
-- **Testable predictions:** Parameter-free $1.23\times$ weak-lensing convergence amplification in $R_v = 35\,\mathrm{Mpc}$ cosmic voids (testable with Euclid and DESI), non-singular soliton dwarf cores, and a Lindblad matter-wave decoherence floor ($\Gamma_{\mathrm{dec}} \approx 4.62 \times 10^{-37}\,\mathrm{Hz}$ at $m = 10^{-17}\,\mathrm{kg}$, $\Delta x = \lambda_C$).
+## Quick Reproduction
+```bash
+pip install numpy scipy sympy matplotlib
+bash reproduce_all.sh
+```

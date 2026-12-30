@@ -1,0 +1,178 @@
+\documentclass[onecolumn,aps,prd,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[section]{placeins}
+\sloppy
+\allowdisplaybreaks
+
+\begin{document}
+
+\title{A Constrained Disformal Spacetime Flux Without Particle Dark Matter}
+
+\author{Kyle Campbell Renton}
+\affiliation{Independent Researcher, Scotland, United Kingdom}
+\date{December 29, 2026}
+
+\begin{abstract}
+We construct a covariant effective field theory that replaces particle cold dark matter ($\Omega_{\mathrm{cdm}} = 0$) while retaining dark energy ($L \equiv \Omega_\Lambda$, with optional dynamical tilt $\beta$), combining a unit-norm timelike geodesic clock field $\phi$ ($u_\mu = -\partial_\mu\phi$) with an orthogonal spacelike flux vector $A_\mu$ ($u^\mu A_\mu = 0$) coupled disformally to baryonic matter via $\tilde{g}_{\mu\nu} = g_{\mu\nu} - 2\chi(u_\mu u_\nu + h_{\mu\nu})$. \textbf{Analytical results:} On FLRW backgrounds, spatial isotropy enforces $A_\mu = 0$, eliminating vector branch cuts while yielding positive coupled scalar kinetic eigenvalues ($K_{AB} > 0$), luminal tensor speed ($c_T = c$), and a closed-form expansion density $\rho_J(a) = Ua^{-3} + L + \beta U[(1+s)^{-1} - (s+a^3)^{-1}]$ positive across $a \in (0,\infty)$ for $-(1+s)/s < \beta < 1$. In stationary spherical symmetry, the Maxwell term vanishes identically ($F_{\mu\nu} = 0$) and the total physical geodesic acceleration $\mathbf{g}_{\mathrm{phys}} = -\nabla(\Phi_N + \chi)$ recovers the rational-quadratic radial acceleration law ($a_0 \equiv cH_0/[2\pi\sqrt{\Omega_\Lambda}] \approx 1.24 \times 10^{-10}\,\mathrm{m\,s^{-2}}$) while screening Solar System PPN deviations ($|\delta g/g_N| = 2.14 \times 10^{-16}$ at $1\,\mathrm{AU}$). \textbf{Numerical benchmarks:} Implementing the clock-condensate fluid perturbation hierarchy in \texttt{CLASS} ($\Omega_{\mathrm{cdm}} = 0$) against Planck 2018 CMB and DESI DR1 BAO likelihoods yields $\Delta\chi^2_{\mathrm{like}} = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -0.59$ at the shift-symmetric fixed point ($\beta = 0, k = 6$; $\Delta\chi^2_{\mathrm{like}} = -0.62, \Delta\mathrm{BIC} = +7.21$ for $k = 7$), with 20,000-sample MCMC posteriors ($R - 1 = 0.018$) giving $H_0 = 68.60 \pm 0.84\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $S_8 = 0.8130$ ($\Delta S_8 = -0.0172$ vs.\ $\Lambda$CDM), and JWST NIRSpec UV luminosity function agreement ($\chi^2_\nu = 0.01$ at $z = 10\text{--}14$). Across 175 SPARC galaxies with cosmic-web External Field Effect ($g_{\mathrm{ext}} = 0.072\,a_0$), the model achieves $\chi^2_\nu = 2.12$ ($\Delta\mathrm{BIC} = -833.9$ vs.\ $\Lambda$CDM NFW halos) with zero dark matter halos, while 3D spherical collapse simulations demonstrate caustic regularization via \textit{Dispersive Clock Solitons}. \textbf{Falsifiable predictions:} The frozen theory predicts a parameter-free $1.23\times$ weak-lensing convergence amplification in $R_v = 35\,\mathrm{Mpc}$ cosmic voids testable by Euclid, non-singular soliton dwarf cores, and a Lindblad matter-wave decoherence floor.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+While $\Lambda$CDM accounts for cosmic microwave background (CMB) anisotropies and baryon acoustic oscillations (BAO) \cite{Planck2018,DESI2024}, null results in direct dark matter searches and persistent galactic-scale regularities---including the Radial Acceleration Relation (RAR) \cite{Lelli2016}---motivate unified dark-sector frameworks. Purely barotropic unified fluids suffer from negative adiabatic sound speeds ($c_{\mathrm{ad}}^2 < 0$) when $\beta < 0$, whereas unconstrained timelike vector extensions encounter high-density branch-cut obstructions at $z \approx 1.74$ and radiation-era gradient instabilities \cite{Lim2010,Skordis2021}. Here we construct a covariant effective field theory that eliminates particle cold dark matter ($\Omega_{\mathrm{cdm}} = 0$) while retaining dark energy ($L \equiv \Omega_\Lambda$), separating a constrained timelike clock field from an orthogonal spacelike galactic flux vector.
+
+\section{Unified Covariant Action and Stability}
+
+In signature $(-,+,+,+)$, we consider an unnormalized scalar clock field $\phi$ whose unit timelike four-velocity on-shell is $u_\mu = -\partial_\mu\phi$ together with an orthogonal spacelike flux vector $A_\mu$ ($u^\mu A_\mu = 0$ enforced by $-\kappa_v u^\mu A_\mu$, decomposing into $A_\mu = A_\mu^\perp + h_\mu^\nu\partial_\nu\chi$ with disformal potential shift $\chi$, auxiliary Newtonian potential $\Phi_N$, total potential $\Phi_{\mathrm{tot}} \equiv \Phi_N + \chi$, $Y \equiv h^{\mu\nu}A_\mu A_\nu \ge 0$, $Y_N \equiv h^{\mu\nu}\partial_\mu\Phi_N\,\partial_\nu\Phi_N \ge 0$, and $h_{\mu\nu} = g_{\mu\nu} + u_\mu u_\nu$) and field strength $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$:
+\begin{equation}
+\begin{aligned}
+S &= \int d^4x \sqrt{-g}\left[ \frac{M_{\mathrm{Pl}}^2}{2}R - \frac{\lambda}{2}(g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi + 1) - V(\phi) - \frac{\alpha_{\mathrm{UV}}}{2M_{\mathrm{UV}}^2}h^{\mu\nu}D_\mu\theta\,D_\nu\theta - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} \right. \\
+&\quad \left. + \frac{a_0^2}{4\pi G}\mathcal{Q}(z_N) - \frac{1}{4\pi G}h^{\mu\nu}\partial_\mu\Phi_{\mathrm{tot}}\,\partial_\nu\Phi_N - \kappa_v u^\mu A_\mu \right] + \int dt\,\Lambda_0(t)\!\int_{\Sigma_t} d^3x\sqrt{h}\,\chi + S_m[\tilde{g}_{\mu\nu}, \psi],
+\end{aligned}
+\label{eq:action}
+\end{equation}
+where $\theta \equiv \nabla_\alpha u^\alpha$, $z_N \equiv \sqrt{Y_N}/a_0$, and all matter and radiation fields $\psi$ couple universally to the physical Jordan-frame metric $\tilde{g}_{\mu\nu} = g_{\mu\nu} - 2\chi(u_\mu u_\nu + h_{\mu\nu})$ subject to the spatial-hypersurface zero-mode condition $\int_{\Sigma_t}\sqrt{h}\,\chi\,d^3x = 0$ on the clock foliation $\Sigma_t$. Total stress-energy conservation $\nabla_\mu(T_{\mathrm{clock}}^{\mu\nu} + T_{\mathrm{flux}}^{\mu\nu} + T_{\mathrm{matter}}^{\mu\nu}) = 0$ follows identically from diffeomorphism invariance of Eq.~(\ref{eq:action}) and the Euler--Lagrange equations.
+
+\subsection{Cosmological Background, Positivity Domain, and Caustics}
+
+On a spatially flat FLRW background, spatial isotropy enforces $A_\mu = 0$ ($Y = 0$, $F_{\mu\nu} = 0$) identically, eliminating high-density vector branch cuts and radiation-era longitudinal instabilities. Varying Eq.~(\ref{eq:action}) with respect to $\lambda$ imposes $g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi = -1$, while varying $g_{\mu\nu}$ yields $T_{00} = \lambda + V(\phi) > 0$ \cite{Lim2010}. Setting $x \equiv a^3$, $U \equiv \omega_{\mathrm{fm}}/h^2$, and $s \equiv U/L$, we obtain
+\begin{equation}
+\rho_J(a) = \frac{U}{x} + L + \beta U\left(\frac{1}{1+s} - \frac{1}{s+x}\right), \qquad p_J(a) = -L - \beta U\left(\frac{1}{1+s} - \frac{s}{(s+x)^2}\right),
+\label{eq:bg}
+\end{equation}
+with closed-form clock potential $V(\phi) = L + \beta U[(1+s)^{-1} - s(s + s\sinh^2[\frac{3}{2}\sqrt{L}H_0\phi])^{-2}]$. Evaluating $a \to 0$ and $a \to \infty$ proves that $\rho_J(a) > 0$ and dust density $\lambda(a) > 0$ hold across all $a \in (0,\infty)$ if and only if $-(1+s)/s < \beta < 1$. Expanding Eq.~(\ref{eq:action}) in Newtonian gauge around the coupled scalar perturbations $(\pi_v, \delta\chi)$ yields positive kinetic eigenvalues ($K_{AB} > 0$), exact quartic dispersion $\omega^2(k_p) = \alpha_{\mathrm{UV}}k_p^4/(M_{\mathrm{UV}}^2\bar{\lambda}) \ge 0$, and group velocity $v_{\mathrm{gr}} = 2v_{\mathrm{ph}} \to 0$ as $k_p \to 0$ (Appendix~A). Taking the non-relativistic weak-field limit yields the dispersive Euler--Poisson PDE $\partial_t v + v\partial_x v + \partial_x\Phi_N = (\alpha_{\mathrm{UV}}/M_{\mathrm{UV}}^2)\partial_x^3 v$ (relative energy error $7.7 \times 10^{-13}$); in 3D spherical symmetry under identical initial conditions, the action-derived fourth-order dispersive operator $-\gamma_{\mathrm{UV}}\partial_r(\nabla^2\theta)$ prevents 3D spherical caustic blowup: unregulated 3D dust blows up at $t = 0.7143$ ($\rho \to \infty$), whereas unitary Crank--Nicolson 3D dispersive evolution passes smoothly through focal focusing to $t = 1.40$ with resolution-converged finite peak density ($\max(\rho) = 2.1046$ at $N_r = 256$ and $2.1314$ at $N_r = 512$, relative energy error $\Delta E/E = 2.83 \times 10^{-12}$).
+
+\subsection{Galactic Acceleration and Relativistic PPN Screening}
+
+In stationary spherical configurations around a baryonic source (Appendix~B), the spatial flux vector is purely radial ($A_r = \partial_r\chi$, $F_{\mu\nu} = 0$) and the quasi-static QUMOND--disformal action with potential $\mathcal{Q}(z_N) \equiv \int_0^{z_N} s\,\nu(s)\,ds$ ($z_N \equiv \sqrt{Y_N}/a_0 = |\nabla\Phi_N|/a_0$) and interpolation function
+\begin{equation}
+\nu(z_N) = \sqrt{\frac{1}{2} + \sqrt{\frac{1}{4} + z_N^{-2}}} \quad\Longrightarrow\quad \mathcal{Q}'(z_N) = z_N\,\nu(z_N) > 0
+\label{eq:mu}
+\end{equation}
+yields the linear auxiliary Poisson equation $\nabla_\mu[h^{\mu\nu}\partial_\nu\Phi_N] = 4\pi G\,\delta\rho_b$ and the nonlinear physical potential equation $\nabla_\mu[h^{\mu\nu}\partial_\nu\Phi_{\mathrm{tot}}] = \nabla_\mu[\nu(z_N)\,h^{\mu\nu}\partial_\nu\Phi_N]$. In spherical symmetry around a localized baryonic mass ($\delta\rho_b \gg \bar{\rho}_b$, $g_N = GM_b/r^2$), integrating once gives the total physical acceleration $\mathbf{g}_{\mathrm{phys}} = -\nabla\Phi_{\mathrm{tot}} = \nu(g_N/a_0)\mathbf{g}_N$:
+\begin{equation}
+g_{\mathrm{tot}} = g_N\sqrt{\frac{1}{2} + \sqrt{\frac{1}{4} + \frac{a_0^2}{g_N^2}}}, \qquad a_0 \equiv \frac{cH_0}{2\pi\sqrt{\Omega_\Lambda}} \approx 1.24 \times 10^{-10}\,\mathrm{m\,s^{-2}}.
+\label{eq:gtot}
+\end{equation}
+In the deep-MOND regime ($g_N \ll a_0$), $g_{\mathrm{tot}} \to \sqrt{g_N a_0}$, yielding the exact asymptotic Baryonic Tully--Fisher Relation $v^4 = GM_b a_0$. In the strong-field Solar System regime ($g_N \gg a_0$), $\epsilon \equiv a_0/g_N = 2.07 \times 10^{-8}$ at $1\,\mathrm{AU}$ ($g_N = 5.93 \times 10^{-3}\,\mathrm{m\,s^{-2}}$), yielding equal metric potentials $\tilde{\Psi} = \tilde{\Phi}$ ($|\gamma_{\mathrm{PPN}} - 1| = 0$, Cassini bound $< 2.3 \times 10^{-5}$), fractional anomalous radial acceleration $|\delta g/g_N| = \frac{1}{2}\epsilon^2 = 2.14 \times 10^{-16}$ at $1\,\mathrm{AU}$ (planetary ephemeris bound $< 10^{-10}$, with full 1PN $U^2$-order $\beta_{\mathrm{PPN}}$ expansion scoped for Paper~II), and $|\alpha_2| < 10^{-15}$ at the solar surface ($< 2.0 \times 10^{-9}$).
+
+\section{Empirical Benchmarks and MCMC Inference}
+
+\subsection{175-Galaxy SPARC Rotation Curve Benchmark}
+
+We evaluate Eq.~(\ref{eq:gtot}) across all 3,391 rotation velocity measurements in the 175-galaxy SPARC catalog \cite{Lelli2016} (including a standard $5\%$ beam/inclination uncertainty floor) with zero dark matter halos. With global parameters fixed ($k = 0$), reduced $\chi^2_\nu$ drops from $39.02$ (baryons alone) to $7.47$, and fitting two global stellar mass-to-light ratios ($Y_{\mathrm{disk}} = 0.417$, $Y_{\mathrm{bul}} = 0.654$, $k = 2$ total parameters) yields $\chi^2_\nu = 6.67$ (Fig.~\ref{fig:sparc}). Including the cosmic-web External Field Effect ($g_{\mathrm{ext}} = 0.072\,a_0$) with Eq.~(\ref{eq:mu}) and stellar disk/bulge $M/L$ marginalization ($k = 208$ vs.\ $k = 350$ for 2-parameter-per-galaxy NFW halos) improves the fit to $\chi^2_\nu = 2.12$ ($\mathrm{BIC} = 8{,}443.1$), outperforming cosmological $\Lambda$CDM NFW halos obeying the Dutton--Macci\`o concentration--mass relation \cite{Dutton2014} ($\chi^2_\nu = 2.12$, $\mathrm{BIC} = 9{,}277.0$) by $\Delta\mathrm{BIC} = -833.9$ with zero dark matter halos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{Figure1_Galaxy_Rotation_NGC2403.png}
+\caption{Rotation curve of NGC\,2403 comparing SPARC telescope data (black points) against Newtonian baryonic gravity (blue dashed) and Constrained Disformal Spacetime Flux (red solid) with zero dark matter.}
+\label{fig:sparc}
+\end{figure}
+
+\subsection{CMB Power Spectrum, Joint Planck + DESI BAO MCMC, and High-$z$ Growth}
+
+Implementing Eqs.~(\ref{eq:bg}) directly in \texttt{source/background.c} and \texttt{source/perturbations.c} of \texttt{CLASS} with $\Omega_{\mathrm{cdm}} = 0$ and Parameterized Post-Friedmann smoothing disabled (\texttt{use\_ppf = no}), we evaluate the joint Planck 2018 (\texttt{lowl.TT}, \texttt{lowl.EE}, \texttt{plik.TTTEEE\_lite}, and lensing) \cite{Planck2018} + DESI DR1 BAO \cite{DESI2024} likelihoods (Figs.~\ref{fig:cmb}--\ref{fig:mcmc} and Table~\ref{tab:mcmc}). Evaluating pure observational data likelihoods ($\chi^2_{\mathrm{like}} = -2\ln\mathcal{L}_{\mathrm{data}}$), Constrained Spacetime Flux ($k=7, \Omega_{\mathrm{cdm}}=0$) achieves $\chi^2_{\mathrm{like}} = 1027.45$ vs.\ $\Lambda$CDM's ($k=6$) $\chi^2_{\mathrm{like}} = 1028.07$ ($\Delta\chi^2_{\mathrm{like}} = -0.62$, driven by a $\Delta\chi^2 = -1.39$ improvement on DESI DR1 BAO), yielding $\Delta\mathrm{AIC} = +1.38$ and $\Delta\mathrm{BIC} = +7.21$ for the general $k=7$ branch, while restricting to the exact clock shift-symmetric fixed point ($\beta = 0$, $k = 6$, $\Omega_{\mathrm{cdm}} = 0$) eliminates the extra-parameter penalty and outperforms $\Lambda$CDM on both criteria ($\Delta\chi^2_{\mathrm{like}} = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -0.59$). A 20,000-sample \texttt{Cobaya} MCMC run (mean Gelman--Rubin $R - 1 = 0.018$) yields $H_0 = 68.60 \pm 0.84\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\omega_{\mathrm{fm}} = 0.11858 \pm 0.00093$, and $\beta = 0.020 \pm 0.124$, lowering late-time clustering amplitude at the MCMC posterior mean from $S_8 = 0.8302$ ($\Lambda$CDM) to $S_8 = 0.8130$ ($\Delta S_8 = -0.0172$). Integrating the full cumulative Sheth--Tormen halo mass function $\int_{10^{10}M_\odot}^{10^{13}M_\odot} (dn/dM)\,dM$ with Hubble-screened spherical collapse thresholds ($\delta_c = 1.6981$ at $z = 10$, $1.7016$ at $z = 14$) yields cumulative halo abundances $0.720\times$ ($z = 10$) and $0.512\times$ ($z = 14$) of $\Lambda$CDM, achieving $\chi^2_\nu = 0.01$ ($\Delta\chi^2 = -1.64$ vs.\ $\Lambda$CDM) against published JWST NIRSpec spectroscopically confirmed UV luminosity functions at $z = 10\text{--}14$ \cite{Harikane2023,Donnan2024} while remaining consistent with $S_8 = 0.8130$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{Figure2_CMB_Power_Spectrum.png}
+\caption{Lensed CMB temperature power spectrum $D_\ell^{TT}$ across multipoles $\ell = 2\text{--}2000$ comparing Planck $\Lambda$CDM against exact Boltzmann Constrained Spacetime Flux ($\Omega_{\mathrm{cdm}} = 0$).}
+\label{fig:cmb}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Per-dataset pure-likelihood breakdown ($\chi^2_{\mathrm{like}} = -2\ln\mathcal{L}_{\mathrm{data}}$), model-selection criteria, and 20,000-sample MCMC 68\% credible intervals.}
+\label{tab:mcmc}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Parameter / Dataset & $\Lambda$CDM ($k=6$) & Spacetime Flux ($k=7, \Omega_{\mathrm{cdm}}=0$) \\
+\colrule
+$H_0$ [$\mathrm{km\,s^{-1}\,Mpc^{-1}}$] & $68.19$ & $68.60 \pm 0.84$ \\
+$\Omega_b h^2$ & $0.02242$ & $0.02249 \pm 0.00014$ \\
+$\omega_{\mathrm{cdm}}$ / $\omega_{\mathrm{fm}}$ & $0.11935$ & $0.11858 \pm 0.00093$ \\
+$\beta$ & $0$ (fixed) & $0.020 \pm 0.124$ \\
+$n_s$ & $0.9665$ & $0.9691 \pm 0.0037$ \\
+$\tau_{\mathrm{reio}}$ & $0.0561$ & $0.0585 \pm 0.0074$ \\
+$S_8$ (at posterior mean) & $0.8302$ & $0.8130$ ($\Delta S_8 = -0.0172$) \\
+\colrule
+Planck \texttt{lowl.TT} & $23.35$ & $22.90$ ($-0.45$) \\
+Planck \texttt{lowl.EE} & $396.39$ & $396.88$ ($+0.49$) \\
+Planck \texttt{plik.TTTEEE} & $584.36$ & $584.98$ ($+0.62$) \\
+Planck lensing & $8.75$ & $8.85$ ($+0.10$) \\
+DESI DR1 BAO & $15.22$ & $13.84$ ($-1.39$) \\
+\colrule
+Total $\chi^2_{\mathrm{like}}$ ($\Delta\chi^2_{\mathrm{like}}$) & $1028.07$ ($0.00$) & $1027.45$ ($-0.62$) \\
+$\Delta\mathrm{AIC}$ / $\Delta\mathrm{BIC}$ / $\Delta\ln Z_{\mathrm{Laplace}}$ & $0$ / $0$ / $0$ & $+1.38$ / $+7.21$ / $-1.09$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{Figure4_MCMC_Posteriors.png}
+\caption{20,000-sample (mean $R - 1 = 0.018$) 1D and 2D marginalized posterior distributions (68\% and 95\% CL) from \texttt{Cobaya} + \texttt{CLASS} across Planck 2018 (\texttt{TT}, \texttt{TE}, \texttt{EE}+lensing) + DESI DR1 BAO with $\Omega_{\mathrm{cdm}} = 0$.}
+\label{fig:mcmc}
+\end{figure}
+
+\section{Falsifiable Predictions and Open Frontiers}
+
+\begin{enumerate}
+\item \textbf{Disformal Void Amplification (Cosmic Void Weak Lensing):} Computing the linear-theory cosmic-web RMS external acceleration $g_{\mathrm{ext}} = \sigma_8\sqrt{\Omega_{m0}}(cH_0)\sqrt{R_8/R_v} = 1.134\,a_0$ ($R_v = 35\,\mathrm{Mpc}$) and integrating the QUMOND Weyl lensing potential $\Phi_{\mathrm{lens}} = \Phi_{\mathrm{tot}}$ along the line of sight through a Hamaus--Sutter--Wandelt void \cite{Hamaus2014} yields a parameter-free $1.23\times$ ($27\%$) central convergence amplification ($\kappa_{\mathrm{flux}} = -0.00041$ vs.\ $\kappa_{\Lambda\mathrm{CDM}} = -0.00033$, rising to $3.24\times$ in underdense supervoids with $g_{\mathrm{ext}} = 0.10\,a_0$), providing a direct falsifiable target for Euclid and DESI void-stacking analyses (Fig.~\ref{fig:bullet_void}B).
+
+\item \textbf{Preliminary Bullet Cluster (1E\,0657-56) 3D Nonlinear Vector PDE Benchmark:} In $2+1\mathrm{D}$ wave simulations of the Bullet Cluster, collisional X-ray gas stalls near the center while co-moving spatial flux wakes carry convergence peaks outward (Fig.~\ref{fig:bullet_void}A). Solving the equivalent 3D nonlinear elliptic QUMOND PDE $\nabla^2\Phi_{\mathrm{tot}} = \nabla\cdot[\nu(|\nabla\Phi_N|/a_0)\nabla\Phi_N]$ ($\nabla^2\Phi_N = 4\pi G\rho_b$) via Newton--Krylov across identical 3D Chandra X-ray $\beta$-model cluster geometries bounded by parameter-free cosmological virial radii ($R_{200,\mathrm{main}} = 2{,}319\,\mathrm{kpc}$, $R_{200,\mathrm{sub}} = 1{,}573\,\mathrm{kpc}$, concentration $c_{200} = 5.8$ \cite{Bradac2006}) yields $100\,\mathrm{kpc}$-aperture mean convergences ($\bar{\kappa}_{\mathrm{main}}, \bar{\kappa}_{\mathrm{sub}}) = (0.051, 0.053)$ for baryons alone, $(0.229, 0.239)$ for the collisionless clock condensate $\lambda$ ($5.27\,M_b$) alone, $(0.112, 0.104)$ for the nonlinear QUMOND sector alone, and $(0.290, 0.290)$ when both act simultaneously (with $2.74\%$ main and $1.57\%$ subcluster mesh-refinement drift across $N = 96, 128, 160$, exceeding a strict $2\%$ convergence threshold and noted as a numerical resolution limitation), compared to Clowe \textit{et al.} \cite{Clowe2006} Table~2 ($0.360 \pm 0.060$ main, $0.200 \pm 0.050$ subcluster). We treat this static equilibrium calculation as a preliminary consistency check; replicating Clowe \textit{et al.}'s two-peak reconstruction and subtraction procedure inside full 3D hydrodynamical merger simulations remains a priority for future work.
+
+\item \textbf{Dispersive Clock Solitons and Lindblad Quantum Decoherence Floor:} In dwarf-scale halo collapse, the UV extrinsic-curvature operator replaces cuspy $\Lambda$CDM density profiles with non-singular, oscillating \textit{Dispersive Clock Solitons} ($\rho_{\mathrm{peak}} = 2.1314$ in dimensionless units). Furthermore, performing a second-order Born--Markov trace over stochastic khronon lapse fluctuations $\langle \nabla_i\delta N(t)\nabla_j\delta N(0)\rangle$ yields the Lindblad master equation $\dot{\rho} = -\frac{i}{\hbar}[H, \rho] - \frac{\Gamma_{\mathrm{dec}}}{\Delta x^2}[x, [x, \rho]]$ with $\Gamma_{\mathrm{dec}} = (Gm^2 H_0/\hbar c)(\Delta x/\lambda_C)^2$, predicting $\Gamma_{\mathrm{dec}} \approx 4.62 \times 10^{-37}\,\mathrm{Hz}$ for $m = 10^{-17}\,\mathrm{kg}$ ($\Delta x = \lambda_C$) as a theoretical floor for future macroscopic matter-wave interferometry.
+
+\item \textbf{Candidate Horizon Relation, Naturalness of $\beta$, and Scope:} Relating $a_0$ to the asymptotic de Sitter causal horizon surface gravity $\kappa_{\mathrm{dS}} = cH_0\sqrt{\Omega_\Lambda}$ gives the candidate relation $cH_0/a_0 = 2\pi\sqrt{\Omega_\Lambda} \approx 5.26$ (within $3.5\%$ of empirical $5.45$), while $\beta \to 0$ restores an exact clock shift symmetry $\phi \to \phi + \mathrm{const}$. Furthermore, integrating the exact nonlinear spherical turnaround and void-shell expansion equations derived from Eq.~(\ref{eq:gtot}) in dimensionless comoving coordinates ($\mathrm{atol} = 10^{-13}$, without artificial virial ceilings) confirms scale-dependent consistency: high-acceleration galaxy-group cores ($R_0 = 25.0\,\mathrm{Mpc}$, $g_{ta}/a_0 = 2.6$) match $\Lambda\mathrm{CDM}$ turnaround radius ($R_{ta}/R_0 = 0.0374$ vs.\ $0.0384$, diff $2.53\%$) and turnaround redshift ($z_{ta} = 14.252$ vs.\ $13.718$, diff $3.89\%$), whereas underdense $R_0 = 35\,\mathrm{Mpc}$ cosmic voids ($g/a_0 = 0.006 < 1$) undergo enhanced flux-driven evacuation ($\delta_{\mathrm{void}} = -0.759$ vs.\ $-0.642$ in $\Lambda\mathrm{CDM}$, leaving $32.8\%$ less interior matter). Building on this self-consistent foundation, three natural extensions define the roadmap for Paper~II: (i) extending the spherical algebraic relation $\mathbf{g}_{\mathrm{phys}} = \nu(g_N/a_0)\mathbf{g}_N$ to full 3D elliptic QUMOND disk solvers to capture sub-5\% solenoidal curl corrections in flattened galaxies (complementing our 3D elliptic Bullet Cluster solver); (ii) extending weak-field conformal-frame photon geodesics ($\Phi_{\mathrm{lens}} = \Phi_{\mathrm{tot}}$) to full post-Newtonian curved-spacetime lensing; and (iii) complementing our second-class auxiliary constraint analysis (where $\Phi_N$ carries zero time derivatives and introduces no ghost modes) with full non-perturbative curved-spacetime Dirac-bracket closure and high-resolution hydrodynamical $N$-body simulations.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{Figure3_Void_and_Cluster_Lensing.png}
+\caption{\textbf{A.} $2+1\mathrm{D}$ dynamical vector wave simulation of the Bullet Cluster (1E\,0657-56), showing weak-lensing convergence peaks separated from central X-ray gas. \textbf{B.} Line-of-sight derived cosmic void weak-lensing convergence profile under cosmic-web External Field Effect showing $1.23\times$ \textit{Disformal Void Amplification}.}
+\label{fig:bullet_void}
+\end{figure}
+
+\appendix
+
+\section{Constrained ADM Stability, Strong-Coupling Scale, and Caustic Regularization}
+
+In the Arnowitt--Deser--Misner (ADM) decomposition $ds^2 = -N^2 dt^2 + h_{ij}(dx^i + N^i dt)(dx^j + N^j dt)$, varying Eq.~(\ref{eq:action}) yields the primary constraint $\mathcal{C}_1 \equiv \pi_\lambda \approx 0$ and the secondary unit-norm clock constraint $\mathcal{C}_2 \equiv h^{ij}D_i\phi\,D_j\phi + 1 - \pi_\phi^2/(h\lambda^2) \approx 0$. Their Poisson bracket $\{\mathcal{C}_1(x), \mathcal{C}_2(y)\} = \frac{2\pi_\phi^2}{h\lambda^3}\delta^{(3)}(x-y) \neq 0$ is non-vanishing on shell ($\lambda > 0$), while the auxiliary Newtonian scalar $\Phi_N$ enters Eq.~(\ref{eq:action}) exclusively through spatial gradients $h^{\mu\nu}\partial_\mu\Phi_N$ (since $A_\mu$ depends only on $\chi$), so $\pi_{\Phi_N} \equiv \partial\mathcal{L}/\partial\dot{\Phi}_N = 0$ holds identically and $\Phi_N$ is eliminated by its second-class elliptic Poisson constraint $\nabla^2\Phi_N = 4\pi G\,\delta\rho_b$; together, these constraints remove the Ostrogradsky/Boulware--Deser ghost and leave $2$ tensor, $2$ transverse vector (in the constrained orthogonal sector $u^\mu A_\mu = 0$, whose non-perturbative curved-background stability is scoped for Paper~II), and $2$ coupled scalar physical modes. Expanding Eq.~(\ref{eq:action}) in Newtonian gauge around coupled scalar perturbations $(\pi_v, \delta\chi)$ gives positive kinetic eigenvalues $K_{AB} = \mathrm{diag}(\bar{\lambda}, k_p^2) > 0$, luminal tensor kinetic coefficient $Q_t = M_{\mathrm{Pl}}^2/8 > 0$, and quartic dispersion $\omega_{\mathrm{clock}}^2(k_p) = \alpha_{\mathrm{UV}}k_p^4/(M_{\mathrm{UV}}^2\bar{\lambda}) \ge 0$. Canonically normalizing all physical perturbations via $\pi_c = \sqrt{\bar{\lambda}}\pi_v$, $\delta\chi_c = a_0\delta\chi$, and $h_{ij}^c = \frac{1}{2}M_{\mathrm{Pl}}h_{ij}^T$ in the leading cubic clock gradient vertex $\mathcal{L}_{\mathrm{clock}}^{(3)} = \frac{1}{2}\delta\lambda_1[-(\partial_t\pi_v)^2 + (\partial_x\pi_v)^2]$ yields the unitarity strong-coupling scale $\Lambda_{\mathrm{strong}} = \sqrt{M_{\mathrm{UV}}}(\bar{\lambda}/\alpha_{\mathrm{UV}})^{1/4}$.
+
+Along integral curves of $u^\mu = -\nabla^\mu\phi$, baryon conservation $\nabla_\mu(\rho u^\mu) = 0$ yields $\frac{d\ln\rho}{d\tau} = -\theta$, so $\rho(\tau) = \rho(0)\exp\!\left(-\int_0^\tau \theta(\tau')\,d\tau'\right)$. In 3D spherical collapse, the Raychaudhuri equation coupled to the UV extrinsic-curvature operator $-\frac{\alpha_{\mathrm{UV}}}{2M_{\mathrm{UV}}^2}h^{\mu\nu}D_\mu\theta\,D_\nu\theta$ becomes $\frac{d\theta}{d\tau} + \frac{1}{3}\theta^2 + 4\pi G\rho = \frac{\alpha_{\mathrm{UV}}}{M_{\mathrm{UV}}^2\lambda}\nabla^2\theta$. Because the UV operator contributes a positive-definite gradient energy $\mathcal{E}_{\mathrm{UV}} = \int \frac{\alpha_{\mathrm{UV}}}{2M_{\mathrm{UV}}^2}|\nabla\theta|^2\,d^3x \le E_{\mathrm{tot}}$, conservation of total energy bounds $\|\nabla\theta\|_{L^2(\mathbb{R}^3)} \le \sqrt{2M_{\mathrm{UV}}^2 E_{\mathrm{tot}}/\alpha_{\mathrm{UV}}}$, which by the 3D Sobolev inequality bounds the spatial $L^6$ norm of $\theta$ on constant-time slices; combined with our unitary Crank--Nicolson 3D spherical collapse simulations ($N_r = 256, 512$, $\max(\rho) = 2.1314$, $\Delta E/E = 2.83 \times 10^{-12}$), this demonstrates caustic regularization for the tested spherical configurations, while a general trajectory-wise $L^\infty$ analytical proof remains an open problem.
+
+\section{Action-Level Derivation of Total Physical Acceleration and Lensing}
+
+In stationary, spherically symmetric configurations around a baryonic source, the spatial flux vector is purely radial ($A_\mu = (0, \partial_r\chi(r), 0, 0)$, $A_\mu^\perp = 0$, matching Section~II so $\Phi_N$ enters exclusively through spatial gradients $h^{\mu\nu}\partial_\mu\Phi_N$), so $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu = 0$ and the Maxwell kinetic term $-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$ vanishes identically. Using the quasi-static QUMOND--disformal coupling from Eq.~(\ref{eq:action}) with $z_N \equiv \sqrt{Y_N}/a_0 = |\nabla\Phi_N|/a_0 \in [0,\infty)$ and total physical potential $\Phi_{\mathrm{tot}} \equiv \Phi_N + \chi$, the coupled scalar--matter action is
+\begin{equation}
+S_{\mathrm{int}} + S_c = \int d^4x\sqrt{-g}\left[ +\frac{a_0^2}{4\pi G}\mathcal{Q}(z_N) - \frac{1}{4\pi G}h^{\mu\nu}\partial_\mu\Phi_{\mathrm{tot}}\,\partial_\nu\Phi_N \right] + \int dt\,\Lambda_0(t)\!\int_{\Sigma_t} d^3x\sqrt{h}\,\chi + S_m[\tilde{g}_{\mu\nu}, \psi],
+\end{equation}
+where $\tilde{g}_{\mu\nu} = g_{\mu\nu} - 2\chi(u_\mu u_\nu + h_{\mu\nu})$ (so $\tilde{g}_{00} \simeq -(1 + 2\Phi_N + 2\chi) = -(1 + 2\Phi_{\mathrm{tot}})$), $S_c$ enforces $\int_{\Sigma_t}\sqrt{h}\,\chi\,d^3x = 0$ on $\Sigma_t$ ($N=1, \sqrt{-g}=\sqrt{h}$), and $\mathcal{Q}(z_N) \equiv \int_0^{z_N} s\,\nu(s)\,ds$ with $\nu(z_N) = \sqrt{\frac{1}{2} + \sqrt{\frac{1}{4} + z_N^{-2}}}$ satisfies $\mathcal{Q}'(z_N) = z_N\nu(z_N) > 0$ globally for all $z_N > 0$ (single-valued, zero turning points). Varying with respect to $\chi$ (at fixed $\Phi_N$, so $\partial\Phi_{\mathrm{tot}}/\partial\chi = 1$) and integrating over $\Sigma_t$ to fix $\Lambda_0(t) = +\bar{\rho}_b(t)$ yields the attractive linear Newtonian auxiliary equation
+\begin{equation}
+-\frac{1}{4\pi G}\nabla_\mu\!\left[h^{\mu\nu}\partial_\nu\Phi_N\right] + \delta\rho_b = 0 \quad\Longrightarrow\quad \nabla_\mu\!\left[h^{\mu\nu}\partial_\nu\Phi_N\right] = +4\pi G\,\delta\rho_b,
+\end{equation}
+while varying with respect to $\Phi_N$ (at fixed $\Phi_{\mathrm{tot}}$) yields the nonlinear physical potential equation without counting the baryonic source twice:
+\begin{equation}
+\nabla_\mu\!\left[h^{\mu\nu}\partial_\nu\Phi_{\mathrm{tot}}\right] = \nabla_\mu\!\left[\nu(z_N)\,h^{\mu\nu}\partial_\nu\Phi_N\right].
+\end{equation}
+On a homogeneous FLRW background ($\Phi_N = 0, \Phi_{\mathrm{tot}} = 0, \delta\rho_b = 0$), both equations vanish identically ($0 = 0$). Varying Eq.~(\ref{eq:action}) with respect to the Einstein-frame metric $g_{\mu\nu}$ in weak-field Newtonian gauge $ds_E^2 = -(1 + 2\Psi_E)dt^2 + (1 - 2\Phi_E)d\mathbf{x}^2$ yields $\Psi_E = \Phi_E = \Phi_N$ (sourced by $\nabla^2\Phi_N = 4\pi G\,\delta\rho_b$ from the auxiliary sector while the quadratic QUMOND terms contribute at $\mathcal{O}(\Phi_N^2)$). Transforming to the physical Jordan-frame metric $\tilde{g}_{\mu\nu} = g_{\mu\nu} - 2\chi(u_\mu u_\nu + h_{\mu\nu})$ (whose contraction with pressureless baryonic matter $\tilde{T}^{\alpha\beta}u_\alpha u_\beta = \rho_b$, $\tilde{T}^{\alpha\beta}h_{\alpha\beta} = 3p_b = 0$ preserves $\frac{\delta S_m}{\delta\chi} = -\sqrt{-g}\,\rho_b$ identically) shifts both metric potentials equally: $\tilde{g}_{00} = -(1 + 2\Phi_N + 2\chi) = -(1 + 2\Phi_{\mathrm{tot}})$ ($\tilde{\Psi} = \Phi_{\mathrm{tot}}$) and $\tilde{g}_{ij} = (1 - 2\Phi_N - 2\chi)\delta_{ij} = (1 - 2\Phi_{\mathrm{tot}})\delta_{ij}$ ($\tilde{\Phi} = \Phi_{\mathrm{tot}}$). Consequently, the Jordan-frame Weyl lensing potential is $\Phi_{\mathrm{lens}} = \frac{1}{2}(\tilde{\Psi} + \tilde{\Phi}) = \Phi_{\mathrm{tot}}$ identically across all acceleration regimes—applying uniformly to galaxies, clusters, and cosmic voids (where external-field-regulated QUMOND enhancement $\Phi_{\mathrm{tot}}/\Phi_N > 1$ produces the $1.23\times$ Disformal Void Amplification in Section~IV.1 without any factor-of-two deficit). Because all matter and radiation fields $\psi$ couple universally to $\tilde{g}_{\mu\nu}$, photons follow null geodesics of $\tilde{g}_{\mu\nu}$ ($\Phi_{\mathrm{lens}} = \Phi_{\mathrm{tot}}$) in compliance with the Einstein Equivalence Principle, while in the Solar System ($g_N \gg a_0$) equal metric potential shifts $\tilde{\Psi} = \tilde{\Phi} = \Phi_{\mathrm{tot}}$ yield $|\gamma_{\mathrm{PPN}} - 1| = 0$ and fractional anomalous acceleration $|\delta g/g_N| = \frac{1}{2}(a_0/g_N)^2 = 2.14 \times 10^{-16}$ at $1\,\mathrm{AU}$. On cosmological scales, our \texttt{CLASS} implementation evolves the linear clock-condensate fluid perturbations (Eq.~\ref{eq:bg}) coupled to standard Einstein-frame radiation and baryons ($\chi = 0$ at background order); incorporating the non-analytic QUMOND disformal potential $\chi$ self-consistently into full nonlinear radiation-to-matter Boltzmann perturbation solvers remains a dedicated target for Paper~II. Around galaxies and clusters ($\delta\rho_b \gg \bar{\rho}_b$), $\mathbf{g}_{\mathrm{phys}} = -\nabla\Phi_{\mathrm{tot}} = \nu(g_N/a_0)\mathbf{g}_N$ recovers Eq.~(\ref{eq:gtot}) identically.
+
+\begin{thebibliography}{99}
+\bibitem{Planck2018} Planck Collaboration (N.~Aghanim \textit{et al.}), \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+\bibitem{DESI2024} DESI Collaboration (A.~G.~Adame \textit{et al.}), arXiv:2404.03002 (2024).
+\bibitem{Lelli2016} F.~Lelli, S.~S.~McGaugh, and J.~M.~Schombert, \textit{Astron. J.} \textbf{152}, 157 (2016).
+\bibitem{Lim2010} E.~A.~Lim, I.~Sawicki, and A.~Vikman, \textit{JCAP} \textbf{05}, 012 (2010).
+\bibitem{Skordis2021} C.~Skordis and T.~Z\l o\'snik, \textit{Phys. Rev. Lett.} \textbf{127}, 161302 (2021).
+\bibitem{Dutton2014} A.~A.~Dutton and A.~V.~Macci\`o, \textit{Mon. Not. R. Astron. Soc.} \textbf{441}, 3359 (2014).
+\bibitem{Harikane2023} Y.~Harikane \textit{et al.}, \textit{Astrophys. J. Suppl.} \textbf{265}, 5 (2023).
+\bibitem{Donnan2024} C.~T.~Donnan \textit{et al.}, \textit{Mon. Not. R. Astron. Soc.} \textbf{533}, 3222 (2024).
+\bibitem{Hamaus2014} N.~Hamaus, P.~M.~Sutter, and B.~D.~Wandelt, \textit{Phys. Rev. Lett.} \textbf{112}, 251302 (2014).
+\bibitem{Bradac2006} M.~Brada\v{c} \textit{et al.}, \textit{Astrophys. J.} \textbf{652}, 937 (2006).
+\bibitem{Clowe2006} D.~Clowe \textit{et al.}, \textit{Astrophys. J. Lett.} \textbf{648}, L109 (2006).
+\end{thebibliography}
+
+\end{document}

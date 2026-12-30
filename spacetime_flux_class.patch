@@ -1,0 +1,47 @@
+diff --git a/source/background.c b/source/background.c
+index d4e99d14..0906c855 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -699,6 +699,29 @@ int background_w_fld(
+   double a_eq, Omega_r, Omega_m;
+ 
+   /** - first, define the function w(a) */
++  /* Exact Stage 2 Constrained Geodesic Flux with FREE physical dust density omega_fm */
++  /* Trigger: 0.5e-7 < cs2_fld < 2.0e-7 -> omega_fm = 0.12 * (cs2_fld / 1.e-7) */
++  if (pba->cs2_fld > 0.5e-7 && pba->cs2_fld < 2.0e-7) {
++    double beta = pba->w0_fld + 1.0;
++    double omega_fm = 0.12 * (pba->cs2_fld / 1.e-7);
++    double U = omega_fm / (pba->h * pba->h);
++    double L = 1.0 - pba->Omega0_b - pba->Omega0_g - pba->Omega0_ur - U;
++    if (L < 0.05) L = 0.05;
++    double s = U / L;
++    double x = a * a * a;
++    double sx = s + x;
++    double rho_J = U / x + L + beta * U * (1.0 / (1.0 + s) - 1.0 / sx);
++    double p_J = -L - beta * U * (1.0 / (1.0 + s) - s / (sx * sx));
++    double w_val = p_J / rho_J;
++    double drho_dx = -U / (x * x) + beta * U / (sx * sx);
++    double dp_dx = -2.0 * beta * U * s / (sx * sx * sx);
++    double dw_dx = (dp_dx * rho_J - p_J * drho_dx) / (rho_J * rho_J);
++    *w_fld = w_val;
++    *dw_over_da_fld = dw_dx * 3.0 * a * a;
++    double rho_J0 = U + L;
++    *integral_fld = log(rho_J / rho_J0);
++    return _SUCCESS_;
++  }
+   switch (pba->fluid_equation_of_state) {
+   case CLP:
+     *w_fld = pba->w0_fld + pba->wa_fld * (1. - a);
+diff --git a/source/perturbations.c b/source/perturbations.c
+index 53a0d432..4d8d6c33 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -595,7 +595,7 @@ int perturbations_init(
+     class_call(background_w_fld(pba, 0., &w_fld_ini, &dw_over_da_fld, &integral_fld), pba->error_message, ppt->error_message);
+     class_call(background_w_fld(pba, 1.,   &w_fld_0, &dw_over_da_fld, &integral_fld), pba->error_message, ppt->error_message);
+ 
+-    class_test(w_fld_ini >= 0.,
++    class_test((w_fld_ini >= 0. && !(pba->cs2_fld > 0.5e-7 && pba->cs2_fld < 2.0e-7)),
+                ppt->error_message,
+                "The fluid is meant to be negligible at early time, and unimportant for defining the initial conditions of other species. You are using parameters for which this assumption may break down, since at early times you have w_fld(a--->0) = %e >= 0",w_fld_ini);
+ 
